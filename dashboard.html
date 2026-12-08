@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="GhumtiRide — Nepal motorcycle touring and trip planning"
+    />
+    <title>Dashboard | GhumtiRide</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark">↗</span> GhumtiRide</a
+        >
+        <nav class="navlinks" id="navlinks">
+          <a class="" href="index.html">Home</a
+          ><a class="active" href="dashboard.html">Dashboard</a
+          ><a class="" href="planner.html">Plan a trip</a
+          ><a class="" href="routes.html">Routes</a
+          ><a class="" href="garage.html">Garage</a
+          ><a href="maintenance.html">Maintenance</a
+          ><a href="checklist.html">Checklist</a
+          ><a href="journal.html">Journal</a>
+        </nav>
+        <div class="navright">
+          <a class="btn small" href="planner.html">＋ Plan ride</a
+          ><button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+      </div>
+    </header>
+    <main id="app" data-page="dashboard">
+      <div class="container">
+        <div class="page-head">
+          <div class="eyebrow">Rider overview</div>
+          <h1>Welcome back, rider.</h1>
+          <p>
+            Your next adventure is closer than you think. Here's your ride
+            snapshot.
+          </p>
+        </div>
+        <div id="dashboardStats" class="stats"></div>
+        <section class="section" style="padding-top: 30px">
+          <div class="section-head">
+            <div>
+              <h2>Your upcoming rides</h2>
+              <p>Trips you've saved in your planner.</p>
+            </div>
+            <a class="btn" href="planner.html">＋ Create trip</a>
+          </div>
+          <div id="upcomingTrips" class="grid three"></div>
+        </section>
+        <div class="grid three">
+          <a class="card card-pad" href="fuel.html"
+            ><h3>Fuel estimate ↗</h3>
+            <p>Work out the fuel budget for your next ride.</p></a
+          ><a class="card card-pad" href="checklist.html"
+            ><h3>Preparation checklist ↗</h3>
+            <p>Make sure your gear and bike are ready.</p></a
+          ><a class="card card-pad" href="journal.html"
+            ><h3>Ride journal ↗</h3>
+            <p>Save the moments worth remembering.</p></a
+          >
+        </div>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="container footer-row">
+        <div>
+          <a class="brand" href="index.html"
+            ><span class="brand-mark">↗</span> GhumtiRide</a
+          >
+          <p>
+            Find your road. Own your journey.<br />Made for Nepal's riding
+            spirit.
+          </p>
+        </div>
+        <div>
+          <b>Explore</b>
+          <p>
+            <a href="routes.html">Routes</a> ·
+            <a href="planner.html">Trip planner</a> ·
+            <a href="garage.html">Garage</a>
+          </p>
+        </div>
+        <div>
+          <b>Ride responsibly</b>
+          <p class="notice">
+            Route distances and costs are estimates. Check local road and
+            weather conditions before departure.
+          </p>
+        </div>
+      </div>
+    </footer>
+    <div id="modalRoot"></div>
+    <script src="script.js"></script>
+  </body>
+</html>

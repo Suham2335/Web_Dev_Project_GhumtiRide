@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="GhumtiRide — Nepal motorcycle touring and trip planning"
+    />
+    <title>Settings | GhumtiRide</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark">↗</span> GhumtiRide</a
+        >
+        <nav class="navlinks" id="navlinks">
+          <a class="" href="index.html">Home</a
+          ><a class="" href="dashboard.html">Dashboard</a
+          ><a class="" href="planner.html">Plan a trip</a
+          ><a class="" href="routes.html">Routes</a
+          ><a class="" href="garage.html">Garage</a
+          ><a href="maintenance.html">Maintenance</a
+          ><a href="checklist.html">Checklist</a
+          ><a href="journal.html">Journal</a>
+        </nav>
+        <div class="navright">
+          <a class="btn small" href="planner.html">＋ Plan ride</a
+          ><button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+      </div>
+    </header>
+    <main id="app" data-page="settings">
+      <div class="container">
+        <div class="page-head">
+          <div class="eyebrow">Make it yours</div>
+          <h1>Settings.</h1>
+          <p>Manage your rider profile and locally stored GhumtiRide data.</p>
+        </div>
+        <div class="grid two">
+          <section class="panel">
+            <h3>Rider profile</h3>
+            <form id="profileForm">
+              <div class="field">
+                <label>YOUR NAME</label
+                ><input id="profileName" placeholder="Rider name" />
+              </div>
+              <div class="field">
+                <label>HOME BASE</label
+                ><input id="profileHome" placeholder="Kathmandu" />
+              </div>
+              <div class="field">
+                <label>DEFAULT FUEL PRICE (RS./L)</label
+                ><input id="profileFuel" type="number" min="0" value="170" />
+              </div>
+              <button type="submit">Save profile</button>
+            </form>
+          </section>
+          <section class="panel">
+            <h3>Data management</h3>
+            <p>
+              Your trips, bikes, journal and preferences are saved in this
+              browser using LocalStorage. Clearing browser site data may remove
+              them.
+            </p>
+            <button class="btn secondary" id="exportData">
+              Export my data
+            </button>
+            <hr style="border-color: var(--line); margin: 22px 0" />
+            <h3>Reset all data</h3>
+            <p>
+              This permanently clears GhumtiRide records saved in this browser.
+            </p>
+            <button id="resetData" style="background: #a84438; color: white">
+              Reset all local data
+            </button>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="container footer-row">
+        <div>
+          <a class="brand" href="index.html"
+            ><span class="brand-mark">↗</span> GhumtiRide</a
+          >
+          <p>
+            Find your road. Own your journey.<br />Made for Nepal's riding
+            spirit.
+          </p>
+        </div>
+        <div>
+          <b>Explore</b>
+          <p>
+            <a href="routes.html">Routes</a> ·
+            <a href="planner.html">Trip planner</a> ·
+            <a href="garage.html">Garage</a>
+          </p>
+        </div>
+        <div>
+          <b>Ride responsibly</b>
+          <p class="notice">
+            Route distances and costs are estimates. Check local road and
+            weather conditions before departure.
+          </p>
+        </div>
+      </div>
+    </footer>
+    <div id="modalRoot"></div>
+    <script src="script.js"></script>
+  </body>
+</html>

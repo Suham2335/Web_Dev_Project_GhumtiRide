@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="GhumtiRide — Nepal motorcycle touring and trip planning"
+    />
+    <title>Trip Planner | GhumtiRide</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark">↗</span> GhumtiRide</a
+        >
+        <nav class="navlinks" id="navlinks">
+          <a class="" href="index.html">Home</a
+          ><a class="" href="dashboard.html">Dashboard</a
+          ><a class="active" href="planner.html">Plan a trip</a
+          ><a class="" href="routes.html">Routes</a
+          ><a class="" href="garage.html">Garage</a
+          ><a href="maintenance.html">Maintenance</a
+          ><a href="checklist.html">Checklist</a
+          ><a href="journal.html">Journal</a>
+        </nav>
+        <div class="navright">
+          <a class="btn small" href="planner.html">＋ Plan ride</a
+          ><button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+      </div>
+    </header>
+    <main id="app" data-page="planner">
+      <div class="container">
+        <div class="page-head">
+          <div class="eyebrow">Make it happen</div>
+          <h1>Plan your next ride.</h1>
+          <p>
+            Build your itinerary, estimate your spending and keep every detail
+            together.
+          </p>
+        </div>
+        <div class="split">
+          <section class="panel">
+            <div class="section-head">
+              <h3 id="plannerFormTitle">Create a trip</h3>
+            </div>
+            <form id="tripForm">
+              <input type="hidden" id="tripId" />
+              <div class="form-grid">
+                <div class="field">
+                  <label>TRIP NAME</label
+                  ><input
+                    id="tripName"
+                    required
+                    placeholder="e.g. Mustang escape"
+                  />
+                </div>
+                <div class="field">
+                  <label>MOTORCYCLE</label
+                  ><select id="tripBike">
+                    <option value="">Choose a bike</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>STARTING LOCATION</label
+                  ><input id="tripStart" required placeholder="Kathmandu" />
+                </div>
+                <div class="field">
+                  <label>DESTINATION</label
+                  ><input id="tripDestination" required placeholder="Pokhara" />
+                </div>
+                <div class="field">
+                  <label>DEPARTURE</label
+                  ><input id="tripDeparture" type="date" required />
+                </div>
+                <div class="field">
+                  <label>RETURN</label><input id="tripReturn" type="date" />
+                </div>
+                <div class="field">
+                  <label>ONE-WAY DISTANCE (KM)</label
+                  ><input
+                    id="tripDistance"
+                    type="number"
+                    min="1"
+                    required
+                    placeholder="200"
+                  />
+                </div>
+                <div class="field">
+                  <label>ROUND TRIP</label
+                  ><select id="tripRoundTrip">
+                    <option value="no">One way</option>
+                    <option value="yes">Return to starting point</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label
+                    >CHECKPOINTS / STOPS (comma separated, in travel
+                    order)</label
+                  ><input
+                    id="tripStops"
+                    placeholder="Mugling, Damauli, Bandipur"
+                  />
+                </div>
+              </div>
+              <div class="actions" style="margin: 8px 0 18px">
+                <button type="button" id="calculateRoadRoute">
+                  Find actual road route
+                </button>
+              </div>
+              <div
+                id="plannerMap"
+                class="planner-map"
+                aria-label="Trip road route map"
+              ></div>
+              <p id="routeStatus" class="notice">
+                Enter your locations and find the road route.
+              </p>
+              <p id="routeDuration" class="notice"></p>
+              <div class="field">
+                <label>NOTES</label
+                ><textarea
+                  id="tripNotes"
+                  placeholder="Things to remember…"
+                ></textarea>
+              </div>
+              <div class="section-head" style="margin-top: 18px">
+                <h3>Estimated trip expenses</h3>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>FUEL PRICE (RS./LITRE)</label
+                  ><input
+                    id="tripFuelPrice"
+                    type="number"
+                    min="1"
+                    value="170"
+                  />
+                </div>
+                <div class="field">
+                  <label>ACCOMMODATION NIGHTS</label
+                  ><input id="tripStayNights" type="number" min="0" value="0" />
+                </div>
+                <div class="field">
+                  <label>ACCOMMODATION COST / NIGHT (RS.)</label
+                  ><input id="tripStayCost" type="number" min="0" value="0" />
+                </div>
+                <div class="field">
+                  <label>FOOD DAYS</label
+                  ><input id="tripFoodDays" type="number" min="0" value="1" />
+                </div>
+                <div class="field">
+                  <label>FOOD COST / DAY (RS.)</label
+                  ><input id="tripFoodCost" type="number" min="0" value="500" />
+                </div>
+                <div class="field">
+                  <label>OTHER COSTS (PERMITS, PARKING, MISC.)</label
+                  ><input id="tripOtherCost" type="number" min="0" value="0" />
+                </div>
+              </div>
+              <div class="actions">
+                <button type="submit">Save trip and estimate</button
+                ><button type="button" class="btn secondary" id="tripCancel">
+                  Clear form
+                </button>
+              </div>
+            </form>
+          </section>
+          <section class="panel">
+            <h3>Complete trip estimate</h3>
+            <div class="result">
+              <small>Estimated fuel cost</small><br /><strong id="plannerFuel"
+                >Rs. 0</strong
+              >
+              <p id="plannerFuelDetail">
+                Choose a motorcycle and enter your route.
+              </p>
+            </div>
+            <div class="list-row">
+              <span>Accommodation</span><b id="plannerStayCost">Rs. 0</b>
+            </div>
+            <div class="list-row">
+              <span>Food</span><b id="plannerFoodCost">Rs. 0</b>
+            </div>
+            <div class="list-row">
+              <span>Other expenses</span><b id="plannerOtherCost">Rs. 0</b>
+            </div>
+            <div class="list-row">
+              <b>Estimated total cost</b><b id="plannerTotalCost">Rs. 0</b>
+            </div>
+            <p class="notice">
+              Estimates use your motorcycle's saved mileage and the costs you
+              enter. They are planning estimates, not live hotel or restaurant
+              prices.
+            </p>
+          </section>
+        </div>
+        <section class="section" style="padding-bottom: 50px">
+          <div class="section-head">
+            <h2>Saved trips</h2>
+            <span class="tag" id="tripCount">0 trips</span>
+          </div>
+          <div id="tripList" class="grid two"></div>
+        </section>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="container footer-row">
+        <div>
+          <a class="brand" href="index.html"
+            ><span class="brand-mark">↗</span> GhumtiRide</a
+          >
+          <p>
+            Find your road. Own your journey.<br />Made for Nepal's riding
+            spirit.
+          </p>
+        </div>
+        <div>
+          <b>Explore</b>
+          <p>
+            <a href="routes.html">Routes</a> ·
+            <a href="planner.html">Trip planner</a> ·
+            <a href="garage.html">Garage</a>
+          </p>
+        </div>
+        <div>
+          <b>Ride responsibly</b>
+          <p class="notice">
+            Route distances and costs are estimates. Check local road and
+            weather conditions before departure.
+          </p>
+        </div>
+      </div>
+    </footer>
+    <div id="modalRoot"></div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+    <script src="upgrade.js"></script>
+  </body>
+</html>

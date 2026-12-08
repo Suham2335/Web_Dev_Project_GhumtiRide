@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="GhumtiRide — Nepal motorcycle touring and trip planning"
+    />
+    <title>Trip Journal | GhumtiRide</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark">↗</span> GhumtiRide</a
+        >
+        <nav class="navlinks" id="navlinks">
+          <a class="" href="index.html">Home</a
+          ><a class="" href="dashboard.html">Dashboard</a
+          ><a class="" href="planner.html">Plan a trip</a
+          ><a class="" href="routes.html">Routes</a
+          ><a class="" href="garage.html">Garage</a
+          ><a href="maintenance.html">Maintenance</a
+          ><a href="checklist.html">Checklist</a
+          ><a href="journal.html">Journal</a>
+        </nav>
+        <div class="navright">
+          <a class="btn small" href="planner.html">＋ Plan ride</a
+          ><button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+      </div>
+    </header>
+    <main id="app" data-page="journal">
+      <div class="container">
+        <div class="page-head">
+          <div class="eyebrow">Stories from the road</div>
+          <h1>Trip journal.</h1>
+          <p>
+            Keep the little details, the big views and the memories in between.
+          </p>
+        </div>
+        <div class="split">
+          <section class="panel">
+            <h3 id="journalFormTitle">New journal entry</h3>
+            <form id="journalForm">
+              <input id="journalId" type="hidden" />
+              <div class="field">
+                <label>TRIP TITLE</label
+                ><input
+                  id="journalTitle"
+                  required
+                  placeholder="The road to Pokhara"
+                />
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>LOCATION</label><input id="journalLocation" required />
+                </div>
+                <div class="field">
+                  <label>DATE</label
+                  ><input id="journalDate" type="date" required />
+                </div>
+              </div>
+              <div class="field">
+                <label>YOUR STORY</label
+                ><textarea
+                  id="journalNotes"
+                  required
+                  placeholder="What made this ride memorable?"
+                ></textarea>
+              </div>
+              <div class="field">
+                <label>PHOTO (OPTIONAL, STORED IN THIS BROWSER)</label
+                ><input id="journalPhoto" type="file" accept="image/*" />
+              </div>
+              <button type="submit">Save memory</button>
+            </form>
+          </section>
+          <section>
+            <h3>Past memories</h3>
+            <div id="journalList"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="container footer-row">
+        <div>
+          <a class="brand" href="index.html"
+            ><span class="brand-mark">↗</span> GhumtiRide</a
+          >
+          <p>
+            Find your road. Own your journey.<br />Made for Nepal's riding
+            spirit.
+          </p>
+        </div>
+        <div>
+          <b>Explore</b>
+          <p>
+            <a href="routes.html">Routes</a> ·
+            <a href="planner.html">Trip planner</a> ·
+            <a href="garage.html">Garage</a>
+          </p>
+        </div>
+        <div>
+          <b>Ride responsibly</b>
+          <p class="notice">
+            Route distances and costs are estimates. Check local road and
+            weather conditions before departure.
+          </p>
+        </div>
+      </div>
+    </footer>
+    <div id="modalRoot"></div>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore Nepal destinations with GhumtiRide"
+    />
+    <title>Destination | GhumtiRide</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark">↗</span> GhumtiRide</a
+        >
+        <nav class="navlinks" id="navlinks">
+          <a href="index.html">Home</a><a href="dashboard.html">Dashboard</a
+          ><a href="planner.html">Plan a trip</a
+          ><a class="active" href="routes.html">Routes</a
+          ><a href="garage.html">Garage</a
+          ><a href="maintenance.html">Maintenance</a
+          ><a href="checklist.html">Checklist</a
+          ><a href="journal.html">Journal</a>
+        </nav>
+        <div class="navright">
+          <a class="btn small" href="planner.html">＋ Plan ride</a
+          ><button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="destination-hero" id="destinationHero">
+        <div class="container destination-hero-content">
+          <a class="back-link" href="routes.html">← Back to routes</a>
+          <div class="eyebrow">Discover Nepal with GhumtiRide</div>
+          <h1 id="destinationTitle">Loading destination…</h1>
+          <p id="destinationSubtitle">
+            Explore the place, see photographs and plan your ride.
+          </p>
+          <div class="actions">
+            <a class="btn" id="planDestination" href="planner.html"
+              >Plan this trip</a
+            ><a class="btn secondary" href="#photoGallery">View photos</a>
+          </div>
+        </div>
+      </section>
+      <div class="container destination-content">
+        <section class="section destination-intro">
+          <div>
+            <div class="eyebrow">Destination guide</div>
+            <h2 id="destinationHeading">About this destination</h2>
+            <p id="destinationDescription"></p>
+            <div class="destination-facts" id="destinationFacts"></div>
+          </div>
+          <div class="destination-highlights panel">
+            <h3>Places and highlights</h3>
+            <ul id="destinationHighlights"></ul>
+            <p class="notice" id="destinationTravelNote"></p>
+          </div>
+        </section>
+        <section class="section" id="photoGallery">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">See it before you ride</div>
+              <h2>Destination photo gallery</h2>
+              <p>
+                Photographs are retrieved from Wikimedia Commons. Select a photo
+                to view it larger.
+              </p>
+            </div>
+            <span class="tag" id="photoCount">Loading photos</span>
+          </div>
+          <div id="photoStatus" class="notice">
+            Searching for destination photographs…
+          </div>
+          <div id="photoGrid" class="destination-gallery"></div>
+        </section>
+        <section class="section destination-map-section">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Find your way</div>
+              <h2>Destination location</h2>
+              <p>
+                Explore the destination on the map and open directions in
+                OpenStreetMap.
+              </p>
+            </div>
+          </div>
+          <div id="destinationMap"></div>
+        </section>
+        <section class="destination-cta panel">
+          <div>
+            <div class="eyebrow">Ready for the journey?</div>
+            <h2>Make this destination your next ride.</h2>
+            <p>
+              Choose your motorcycle, add checkpoints and estimate your trip
+              expenses in the planner.
+            </p>
+          </div>
+          <a class="btn" id="planDestinationBottom" href="planner.html"
+            >Plan this trip →</a
+          >
+        </section>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="container footer-row">
+        <div>
+          <a class="brand" href="index.html"
+            ><span class="brand-mark">↗</span> GhumtiRide</a
+          >
+          <p>
+            Find your road. Own your journey.<br />Made for Nepal's riding
+            spirit.
+          </p>
+        </div>
+        <div>
+          <b>Explore</b>
+          <p>
+            <a href="routes.html">Routes</a> ·
+            <a href="planner.html">Trip planner</a>
+          </p>
+        </div>
+        <div>
+          <b>Photo credits</b>
+          <p class="notice">
+            Images are provided by Wikimedia Commons. Each image links to its
+            source page and license information.
+          </p>
+        </div>
+      </div>
+    </footer>
+    <div id="photoLightbox" class="photo-lightbox" aria-hidden="true">
+      <button
+        id="closeLightbox"
+        class="lightbox-close"
+        aria-label="Close photo"
+      >
+        ×</button
+      ><button
+        id="prevPhoto"
+        class="lightbox-arrow prev"
+        aria-label="Previous photo"
+      >
+        ‹</button
+      ><img id="lightboxImage" alt="" /><button
+        id="nextPhoto"
+        class="lightbox-arrow next"
+        aria-label="Next photo"
+      >
+        ›</button
+      ><a id="lightboxSource" target="_blank" rel="noopener"
+        >View image source ↗</a
+      >
+    </div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+    <script src="destination.js"></script>
+  </body>
+</html>

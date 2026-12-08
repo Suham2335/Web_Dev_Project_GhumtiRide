@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="GhumtiRide — Nepal motorcycle touring and trip planning"
+    />
+    <title>Adventure Routes | GhumtiRide</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark">↗</span> GhumtiRide</a
+        >
+        <nav class="navlinks" id="navlinks">
+          <a class="" href="index.html">Home</a
+          ><a class="" href="dashboard.html">Dashboard</a
+          ><a class="" href="planner.html">Plan a trip</a
+          ><a class="active" href="routes.html">Routes</a
+          ><a class="" href="garage.html">Garage</a
+          ><a href="maintenance.html">Maintenance</a
+          ><a href="checklist.html">Checklist</a
+          ><a href="journal.html">Journal</a>
+        </nav>
+        <div class="navright">
+          <a class="btn small" href="planner.html">＋ Plan ride</a
+          ><button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+      </div>
+    </header>
+    <main id="app" data-page="routes">
+      <div class="container">
+        <div class="page-head">
+          <div class="eyebrow">Discover Nepal</div>
+          <h1>Routes worth riding.</h1>
+          <p>
+            Curated route ideas with approximate distance, time and difficulty.
+            Always verify current road conditions.
+          </p>
+        </div>
+        <section class="map-section panel">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Explore on the map</div>
+              <h2>Nepal riding map</h2>
+              <p class="muted">
+                Choose a destination marker to explore a route and plan your
+                ride.
+              </p>
+            </div>
+            <span class="tag">Interactive map</span>
+          </div>
+          <div
+            id="nepalMap"
+            role="application"
+            aria-label="Interactive map of Nepal destinations"
+          ></div>
+          <p class="notice" style="margin-top: 12px">
+            Map markers show destination locations. Road lines are requested
+            from OpenStreetMap routing data and follow mapped roads where
+            available. Internet access is required for maps, routing and
+            destination photographs.
+          </p>
+        </section>
+        <div class="toolbar" style="margin-top: 26px">
+          <input
+            id="routeSearch"
+            placeholder="Search destinations or highlights…"
+            style="max-width: 320px"
+          />
+          <div class="chip-row" id="routeFilters">
+            <button class="chip active" data-filter="All">All routes</button
+            ><button class="chip" data-filter="Easy">Easy</button
+            ><button class="chip" data-filter="Moderate">Moderate</button
+            ><button class="chip" data-filter="Challenging">Challenging</button
+            ><button class="chip" data-filter="Mountain">
+              Mountain routes
+            </button>
+          </div>
+        </div>
+        <div id="routeGrid" class="grid three"></div>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="container footer-row">
+        <div>
+          <a class="brand" href="index.html"
+            ><span class="brand-mark">↗</span> GhumtiRide</a
+          >
+          <p>
+            Find your road. Own your journey.<br />Made for Nepal's riding
+            spirit.
+          </p>
+        </div>
+        <div>
+          <b>Explore</b>
+          <p>
+            <a href="routes.html">Routes</a> ·
+            <a href="planner.html">Trip planner</a> ·
+            <a href="garage.html">Garage</a>
+          </p>
+        </div>
+        <div>
+          <b>Ride responsibly</b>
+          <p class="notice">
+            Route distances and costs are estimates. Check local road and
+            weather conditions before departure.
+          </p>
+        </div>
+      </div>
+    </footer>
+    <div id="modalRoot"></div>
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="script.js"></script>
+    <script src="upgrade.js"></script>
+  </body>
+</html>

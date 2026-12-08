@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="GhumtiRide — Nepal motorcycle touring and trip planning"
+    />
+    <title>Fuel Calculator | GhumtiRide</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark">↗</span> GhumtiRide</a
+        >
+        <nav class="navlinks" id="navlinks">
+          <a class="" href="index.html">Home</a
+          ><a class="" href="dashboard.html">Dashboard</a
+          ><a class="" href="planner.html">Plan a trip</a
+          ><a class="" href="routes.html">Routes</a
+          ><a class="" href="garage.html">Garage</a
+          ><a href="maintenance.html">Maintenance</a
+          ><a href="checklist.html">Checklist</a
+          ><a href="journal.html">Journal</a>
+        </nav>
+        <div class="navright">
+          <a class="btn small" href="planner.html">＋ Plan ride</a
+          ><button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+      </div>
+    </header>
+    <main id="app" data-page="fuel">
+      <div class="container">
+        <div class="page-head">
+          <div class="eyebrow">Know before you go</div>
+          <h1>Fuel calculator.</h1>
+          <p>
+            Estimate how much fuel your motorcycle needs and what it may cost.
+          </p>
+        </div>
+        <div class="split">
+          <section class="panel">
+            <h3>Ride details</h3>
+            <form id="fuelForm">
+              <div class="field">
+                <label>DISTANCE (KM)</label
+                ><input
+                  id="fuelDistance"
+                  type="number"
+                  min="0"
+                  value="250"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label>MOTORCYCLE MILEAGE (KM/L)</label
+                ><input
+                  id="fuelMileage"
+                  type="number"
+                  min=".1"
+                  step=".1"
+                  value="35"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label>FUEL PRICE (RS./L)</label
+                ><input
+                  id="fuelPrice"
+                  type="number"
+                  min="0"
+                  step=".01"
+                  value="170"
+                  required
+                />
+              </div>
+              <label class="check-item"
+                ><input type="checkbox" id="returnTrip" /> Include return
+                journey (double distance)</label
+              ><button type="submit">Calculate fuel cost</button>
+            </form>
+          </section>
+          <section class="result">
+            <div class="eyebrow">Your estimate</div>
+            <small>Estimated fuel cost</small><br /><strong id="fuelCost"
+              >Rs. 1,214</strong
+            >
+            <div class="list-row">
+              <span>Fuel required</span><b id="fuelLitres">7.14 L</b>
+            </div>
+            <div class="list-row">
+              <span>Distance calculated</span><b id="fuelKm">250 km</b>
+            </div>
+            <div class="list-row">
+              <span>Fuel price</span><b id="fuelRate">Rs. 170/L</b>
+            </div>
+            <p class="notice">
+              Actual consumption varies with terrain, load, traffic and riding
+              style.
+            </p>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="container footer-row">
+        <div>
+          <a class="brand" href="index.html"
+            ><span class="brand-mark">↗</span> GhumtiRide</a
+          >
+          <p>
+            Find your road. Own your journey.<br />Made for Nepal's riding
+            spirit.
+          </p>
+        </div>
+        <div>
+          <b>Explore</b>
+          <p>
+            <a href="routes.html">Routes</a> ·
+            <a href="planner.html">Trip planner</a> ·
+            <a href="garage.html">Garage</a>
+          </p>
+        </div>
+        <div>
+          <b>Ride responsibly</b>
+          <p class="notice">
+            Route distances and costs are estimates. Check local road and
+            weather conditions before departure.
+          </p>
+        </div>
+      </div>
+    </footer>
+    <div id="modalRoot"></div>
+    <script src="script.js"></script>
+  </body>
+</html>

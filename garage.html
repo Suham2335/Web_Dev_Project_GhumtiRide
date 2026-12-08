@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="GhumtiRide — Nepal motorcycle touring and trip planning"
+    />
+    <title>Motorcycle Garage | GhumtiRide</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark">↗</span> GhumtiRide</a
+        >
+        <nav class="navlinks" id="navlinks">
+          <a class="" href="index.html">Home</a
+          ><a class="" href="dashboard.html">Dashboard</a
+          ><a class="" href="planner.html">Plan a trip</a
+          ><a class="" href="routes.html">Routes</a
+          ><a class="active" href="garage.html">Garage</a
+          ><a href="maintenance.html">Maintenance</a
+          ><a href="checklist.html">Checklist</a
+          ><a href="journal.html">Journal</a>
+        </nav>
+        <div class="navright">
+          <a class="btn small" href="planner.html">＋ Plan ride</a
+          ><button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+      </div>
+    </header>
+    <main id="app" data-page="garage">
+      <div class="container">
+        <div class="page-head">
+          <div class="eyebrow">Your machines</div>
+          <h1>Motorcycle garage.</h1>
+          <p>Keep your motorcycle profiles ready for trip planning.</p>
+        </div>
+        <div class="split">
+          <section class="panel">
+            <h3 id="bikeFormTitle">Add a motorcycle</h3>
+            <form id="bikeForm">
+              <input id="bikeId" type="hidden" />
+              <div class="field">
+                <label>VEHICLE TYPE</label
+                ><select id="bikeType">
+                  <option>Motorcycle</option>
+                  <option>Scooter</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>VEHICLE NAME</label
+                ><input
+                  id="bikeName"
+                  required
+                  placeholder="My touring bike / scooter"
+                />
+              </div>
+              <div class="field">
+                <label>MAKE / MODEL</label
+                ><input
+                  id="bikeModel"
+                  required
+                  placeholder="e.g. Royal Enfield Himalayan 450"
+                />
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>ENGINE CAPACITY</label
+                  ><select id="bikeCC" required>
+                    <option value="">Select CC range</option>
+                    <option>Below 110cc</option>
+                    <option>110–125cc</option>
+                    <option>126–160cc</option>
+                    <option>161–200cc</option>
+                    <option>201–250cc</option>
+                    <option>251–350cc</option>
+                    <option>351–500cc</option>
+                    <option>501–650cc</option>
+                    <option>Above 650cc</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>FUEL TANK (L)</label
+                  ><input id="bikeTank" type="number" min=".1" step=".1" />
+                </div>
+                <div class="field">
+                  <label>MILEAGE (KM/L)</label
+                  ><input
+                    id="bikeMileage"
+                    type="number"
+                    min=".1"
+                    step=".1"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label>ODOMETER (KM)</label
+                  ><input id="bikeOdo" type="number" min="0" value="0" />
+                </div>
+              </div>
+              <button type="submit">Save motorcycle</button>
+            </form>
+          </section>
+          <section>
+            <h3>Your garage</h3>
+            <div id="bikeList"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="container footer-row">
+        <div>
+          <a class="brand" href="index.html"
+            ><span class="brand-mark">↗</span> GhumtiRide</a
+          >
+          <p>
+            Find your road. Own your journey.<br />Made for Nepal's riding
+            spirit.
+          </p>
+        </div>
+        <div>
+          <b>Explore</b>
+          <p>
+            <a href="routes.html">Routes</a> ·
+            <a href="planner.html">Trip planner</a> ·
+            <a href="garage.html">Garage</a>
+          </p>
+        </div>
+        <div>
+          <b>Ride responsibly</b>
+          <p class="notice">
+            Route distances and costs are estimates. Check local road and
+            weather conditions before departure.
+          </p>
+        </div>
+      </div>
+    </footer>
+    <div id="modalRoot"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
